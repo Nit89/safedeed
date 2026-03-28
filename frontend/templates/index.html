@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeDeed — AI Property Verification</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-brand">
+            <h1>🛡️ SafeDeed</h1>
+            <span class="subtitle">AI-Powered Property Verification for India</span>
+        </div>
+        <div class="header-right">
+            <div class="header-badge">Powered by TinyFish Web Agents</div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-inner">
+            <h2 class="hero-title">Verify any Indian property in minutes, not days</h2>
+            <p class="hero-sub">AI agents simultaneously check <strong>land records</strong>, <strong>encumbrances</strong>, <strong>RERA</strong>, <strong>property tax</strong>, and <strong>court cases</strong> across government portals — so you don't have to.</p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-num">7+</div>
+                    <div class="hero-stat-label">Portal Types</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-num">5</div>
+                    <div class="hero-stat-label">States Supported</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-num">&lt;3 min</div>
+                    <div class="hero-stat-label">Avg Verification</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-num">PDF</div>
+                    <div class="hero-stat-label">Report Download</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="main">
+
+        <!-- Search Form -->
+        <section class="search-section">
+            <h2>Verify a Property</h2>
+            <p>Enter property details or paste a listing URL. Our AI agents will verify ownership, check for liens, encumbrances, court cases, and more across government portals.</p>
+
+            <form id="verify-form" class="form-grid">
+                <div class="form-group">
+                    <label for="state">State *</label>
+                    <select id="state" required>
+                        <option value="">Select State</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="district">District</label>
+                    <input type="text" id="district" placeholder="e.g., Kolkata, Pune, Bangalore Urban">
+                </div>
+
+                <div class="form-group">
+                    <label for="city">City</label>
+                    <input type="text" id="city" placeholder="e.g., Mumbai, Chennai, Delhi">
+                </div>
+
+                <div class="form-group">
+                    <label for="owner_name">Seller / Owner Name</label>
+                    <input type="text" id="owner_name" placeholder="e.g., Rajesh Kumar">
+                </div>
+
+                <div class="form-group">
+                    <label for="survey_number">Survey / Plot / Khasra Number</label>
+                    <input type="text" id="survey_number" placeholder="e.g., 123/4, RS-56">
+                </div>
+
+                <div class="form-group">
+                    <label for="project_name">Project Name (if apartment)</label>
+                    <input type="text" id="project_name" placeholder="e.g., Prestige Lakeside">
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="address">Full Address</label>
+                    <input type="text" id="address" placeholder="e.g., Plot 45, Sector 12, Salt Lake, Kolkata">
+                </div>
+
+                <!-- KMC-specific fields (shown only for West Bengal) -->
+                <div class="kmc-fields" id="kmc-fields" style="display:none;">
+                    <h4 style="grid-column: 1 / -1; margin: 8px 0 0; color: var(--text-dim); font-size: 13px;">
+                        KMC Assessee Details (for Kolkata Municipal Corporation)
+                    </h4>
+                    <div class="form-group">
+                        <label for="kmc_ward">Ward Number</label>
+                        <input type="text" id="kmc_ward" placeholder="e.g., 001">
+                    </div>
+                    <div class="form-group">
+                        <label for="kmc_street_name">Street Name</label>
+                        <input type="text" id="kmc_street_name" placeholder="e.g., COSSIPORE ROAD">
+                    </div>
+                    <div class="form-group">
+                        <label for="kmc_premises_no">Premises No</label>
+                        <input type="text" id="kmc_premises_no" placeholder="e.g., 123">
+                    </div>
+                    <div class="form-group">
+                        <label for="kmc_assessee_no">Assessee No</label>
+                        <input type="text" id="kmc_assessee_no" placeholder="e.g., 001">
+                    </div>
+                </div>
+
+                <!-- WB Registration fields (shown only for West Bengal) -->
+                <div class="wb-reg-fields" id="wb-reg-fields" style="display:none;">
+                    <h4 style="grid-column: 1 / -1; margin: 8px 0 0; color: var(--text-dim); font-size: 13px;">
+                        WB Registration Details (Deed &amp; EC Search)
+                    </h4>
+                    <div class="form-group">
+                        <label for="wb_reg_year">Registration Year</label>
+                        <input type="text" id="wb_reg_year" placeholder="e.g., 2024" maxlength="4" pattern="[0-9]{4}">
+                    </div>
+                    <div class="form-group">
+                        <label for="wb_thana">Property Thana</label>
+                        <input type="text" id="wb_thana" placeholder="e.g., Cossipore">
+                    </div>
+                    <div class="form-group">
+                        <label for="wb_localbody">Local Body</label>
+                        <input type="text" id="wb_localbody" placeholder="e.g., Kolkata Municipal Corporation">
+                    </div>
+                </div>
+
+                <div class="or-divider">OR paste a listing URL</div>
+
+                <div class="form-group full-width">
+                    <label for="listing_url">99acres / MagicBricks / Housing.com URL</label>
+                    <input type="url" id="listing_url" placeholder="https://www.99acres.com/...">
+                </div>
+
+                <button type="submit" class="btn-verify" id="btn-verify">
+                    🔍 Verify Property
+                </button>
+            </form>
+        </section>
+
+        <!-- Live Agent Grid -->
+        <section class="agents-section" id="agents-section">
+            <div class="agents-section-header">
+                <h2>🤖 Verification Agents</h2>
+                <div class="progress-tracker" id="progress-tracker">
+                    <div class="progress-bar-wrap">
+                        <div class="progress-bar-fill" id="progress-bar-fill" style="width:0%"></div>
+                    </div>
+                    <span class="progress-text" id="progress-text">0 / 0 agents complete</span>
+                    <span class="progress-timer" id="progress-timer">⏱ 0s</span>
+                </div>
+            </div>
+            <div class="agent-grid" id="agent-grid"></div>
+        </section>
+
+        <!-- Live Log -->
+        <div class="log-panel" id="log-panel">
+            <h3>📋 Live Activity Log</h3>
+            <div id="log-content"></div>
+        </div>
+
+        <!-- Final Report -->
+        <section class="report-section" id="report-section"></section>
+
+        <!-- Report History -->
+        <section class="report-history" id="report-history" style="display:none;">
+            <h3>📜 Previous Reports</h3>
+            <div class="history-list"></div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <span>🛡️ SafeDeed — Built for <strong>TinyFish Hackathon 2026</strong></span>
+            <span class="footer-sep">•</span>
+            <span>AI-powered property due diligence for India</span>
+        </div>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
